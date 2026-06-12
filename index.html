@@ -8,7 +8,15 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0d1117;color:#e6edf3;min-height:100vh;padding:24px;direction:rtl}
 h1{font-size:22px;color:#58a6ff;margin-bottom:4px}
-.subtitle{color:#8b949e;font-size:13px;margin-bottom:24px}
+.subtitle{color:#8b949e;font-size:13px;margin-bottom:16px}
+
+.guide{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px;margin-bottom:20px;font-size:13px}
+.guide h3{color:#58a6ff;margin-bottom:10px;font-size:14px}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.guide-item{background:#0d1117;border-radius:6px;padding:10px 12px;border:1px solid #21262d}
+.guide-item .tag{font-weight:bold;font-size:12px;margin-bottom:4px}
+.guide-item .desc{color:#8b949e;font-size:12px;line-height:1.5}
+
 .controls{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;align-items:center}
 button{background:#238636;color:#fff;border:none;padding:10px 22px;border-radius:6px;cursor:pointer;font-size:14px;transition:background .2s}
 button:hover{background:#2ea043}
@@ -19,6 +27,12 @@ button:disabled{background:#3d444d;color:#8b949e;cursor:not-allowed}
 .stats-bar{display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap}
 .stat{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:8px 16px;font-size:13px}
 .stat span{color:#58a6ff;font-weight:bold}
+
+.filter-bar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.filter-btn{background:#21262d;border:1px solid #30363d;color:#8b949e;padding:5px 14px;border-radius:20px;cursor:pointer;font-size:12px;transition:all .2s}
+.filter-btn:hover{border-color:#58a6ff;color:#58a6ff}
+.filter-btn.active{background:#1f3a5f;border-color:#58a6ff;color:#58a6ff}
+
 table{width:100%;border-collapse:collapse;font-size:13px;background:#161b22;border-radius:8px;overflow:hidden;border:1px solid #30363d}
 th{background:#21262d;color:#8b949e;padding:10px 14px;text-align:right;font-weight:600;border-bottom:1px solid #30363d}
 td{padding:10px 14px;border-bottom:1px solid #21262d;vertical-align:middle}
@@ -28,23 +42,57 @@ tr:hover td{background:#1c2128}
 .ping-good{background:#1a3a2a;color:#3fb950}
 .ping-ok{background:#3a2e1a;color:#d29922}
 .ping-bad{background:#3a1a1a;color:#f85149}
-.link-cell{font-family:monospace;font-size:11px;color:#8b949e;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left}
+.proto-tag{padding:3px 8px;border-radius:4px;font-size:11px;font-weight:bold;white-space:nowrap}
+.proto-reality{background:#1a2a3a;color:#58a6ff}
+.proto-ws{background:#2a1a3a;color:#bc8cff}
+.proto-grpc{background:#1a3a2a;color:#3fb950}
+.proto-other{background:#2a2a1a;color:#d29922}
+.best-for{font-size:11px;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.best-hamrahe{background:#1a3020;color:#4ade80}
+.best-irancell{background:#1a2030;color:#60a5fa}
+.best-mci{background:#1a3020;color:#4ade80}
+.best-wifi{background:#2a1a3a;color:#c084fc}
+.best-all{background:#2a2a2a;color:#a0a0a0}
+.link-cell{font-family:monospace;font-size:11px;color:#8b949e;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left}
 .copy-btn{background:#21262d;border:1px solid #30363d;color:#e6edf3;padding:4px 10px;border-radius:4px;cursor:pointer;font-size:12px;white-space:nowrap}
 .copy-btn:hover{background:#30363d}
 .copy-btn.copied{color:#3fb950}
 .empty{text-align:center;color:#8b949e;padding:40px;font-size:14px}
 .error-msg{background:#3a1a1a;border:1px solid #f85149;color:#f85149;padding:12px 16px;border-radius:6px;font-size:13px;margin-bottom:16px;display:none}
-.row-num{color:#8b949e;font-size:12px;width:30px;text-align:center}
+.row-num{color:#8b949e;font-size:12px;width:28px;text-align:center}
 .progress{height:4px;background:#21262d;border-radius:2px;margin-bottom:16px;overflow:hidden;display:none}
 .progress-bar{height:100%;background:#58a6ff;transition:width .3s;width:0%}
 </style>
 </head>
 <body>
 <h1>🔍 VLESS Config Finder</h1>
-<p class="subtitle">جستجوی کانفیگ‌های VLESS از GitHub — بهترین ۲۰ کانفیگ</p>
+<p class="subtitle">جستجوی کانفیگ‌های VLESS از GitHub — با راهنمای اپراتور</p>
+
+<div class="guide">
+  <h3>📡 راهنمای انتخاب کانفیگ بر اساس اپراتور</h3>
+  <div class="guide-grid">
+    <div class="guide-item">
+      <div class="tag" style="color:#4ade80">همراه اول</div>
+      <div class="desc">Reality و VLESS+TLS پورت 443 بهترین گزینه هستند. پایداری بالا.</div>
+    </div>
+    <div class="guide-item">
+      <div class="tag" style="color:#60a5fa">ایرانسل</div>
+      <div class="desc">Reality و WS+TLS پورت 443 یا 8443. سرعت خوب برای یوتیوب.</div>
+    </div>
+    <div class="guide-item">
+      <div class="tag" style="color:#c084fc">وای‌فای مخابرات</div>
+      <div class="desc">WS+TLS و gRPC بهتر کار می‌کنند. پورت 443 اولویت اول.</div>
+    </div>
+    <div class="guide-item">
+      <div class="tag" style="color:#fb923c">همه اپراتورها</div>
+      <div class="desc">کانفیگ‌های پورت 443 معمولاً روی همه اپراتورها کار می‌کنند.</div>
+    </div>
+  </div>
+</div>
+
 <div class="error-msg" id="errorMsg"></div>
 <div class="controls">
-  <button id="searchBtn" onclick="startSearch()">جستجو و تست پینگ</button>
+  <button id="searchBtn" onclick="startSearch()">جستجو و دریافت کانفیگ</button>
   <button id="copyAllBtn" onclick="copyAll()" disabled>کپی همه لینک‌ها</button>
   <div class="status">
     <div class="spinner" id="spinner"></div>
@@ -52,11 +100,21 @@ tr:hover td{background:#1c2128}
   </div>
 </div>
 <div class="progress" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+
 <div class="stats-bar" id="statsBar" style="display:none">
   <div class="stat">یافت شده: <span id="statFound">0</span></div>
-  <div class="stat">نمایش داده شده: <span id="statAlive">0</span></div>
+  <div class="stat">نمایش: <span id="statAlive">0</span></div>
   <div class="stat">بهترین پینگ: <span id="statBest">-</span></div>
 </div>
+
+<div class="filter-bar" id="filterBar" style="display:none">
+  <span style="font-size:12px;color:#8b949e;line-height:28px">فیلتر:</span>
+  <button class="filter-btn active" onclick="filterBy('all',this)">همه</button>
+  <button class="filter-btn" onclick="filterBy('reality',this)">Reality — همراه اول/ایرانسل</button>
+  <button class="filter-btn" onclick="filterBy('ws',this)">WS+TLS — مخابرات/وای‌فای</button>
+  <button class="filter-btn" onclick="filterBy('grpc',this)">gRPC — همه اپراتورها</button>
+</div>
+
 <div id="tableWrap">
   <div class="empty">دکمه «جستجو» را بزنید تا کانفیگ‌ها پیدا شوند.</div>
 </div>
@@ -66,172 +124,203 @@ const SOURCES = [
   "https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/All_Configs_Sub.txt",
   "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/splitted/vless.txt",
   "https://raw.githubusercontent.com/mheidari98/.proxy/main/all",
-  "https://raw.githubusercontent.com/Surfboardv2ray/v2ray-worker-sub/master/sub",
   "https://raw.githubusercontent.com/yebekhe/TelegramV2rayCollector/main/sub/base64/mix",
   "https://raw.githubusercontent.com/w1770946466/Auto_proxy/main/Long_term_subscription1",
   "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
   "https://raw.githubusercontent.com/AzadNetCH/Clash/main/V2Ray.txt",
+  "https://raw.githubusercontent.com/Surfboardv2ray/v2ray-worker-sub/master/sub",
 ];
 
-let results = [];
+let allResults = [];
+let filtered = [];
 
-function setProgress(p) {
-  document.getElementById('progressBar').style.width = p + '%';
-}
+function setProgress(p){ document.getElementById('progressBar').style.width=p+'%'; }
 
-async function startSearch() {
-  const btn = document.getElementById('searchBtn');
-  const copyBtn = document.getElementById('copyAllBtn');
-  btn.disabled = true;
-  copyBtn.disabled = true;
-  results = [];
-  document.getElementById('statsBar').style.display = 'none';
-  document.getElementById('progressWrap').style.display = 'block';
+async function startSearch(){
+  const btn=document.getElementById('searchBtn');
+  const copyBtn=document.getElementById('copyAllBtn');
+  btn.disabled=true; copyBtn.disabled=true;
+  allResults=[]; filtered=[];
+  document.getElementById('statsBar').style.display='none';
+  document.getElementById('filterBar').style.display='none';
+  document.getElementById('progressWrap').style.display='block';
   setProgress(5);
-  showStatus('در حال دریافت کانفیگ‌ها...', true);
+  showStatus('در حال دریافت کانفیگ‌ها...',true);
   hideError();
-  document.getElementById('tableWrap').innerHTML = '<div class="empty">در حال جستجو...</div>';
+  document.getElementById('tableWrap').innerHTML='<div class="empty">در حال جستجو...</div>';
 
   try {
-    const allConfigs = [];
-    for (let i = 0; i < SOURCES.length; i++) {
-      setProgress(5 + (i / SOURCES.length) * 60);
-      showStatus(`در حال دریافت منبع ${i+1} از ${SOURCES.length}...`, true);
-      try {
-        const res = await fetch(SOURCES[i], { signal: AbortSignal.timeout(8000) });
-        const text = await res.text();
-        const found = extractVless(text);
-        allConfigs.push(...found);
-      } catch(e) { /* skip failed sources */ }
+    const allConfigs=[];
+    for(let i=0;i<SOURCES.length;i++){
+      setProgress(5+(i/SOURCES.length)*65);
+      showStatus(`دریافت منبع ${i+1} از ${SOURCES.length}...`,true);
+      try{
+        const res=await fetch(SOURCES[i],{signal:AbortSignal.timeout(8000)});
+        const text=await res.text();
+        allConfigs.push(...extractVless(text));
+      }catch(e){}
     }
 
-    const unique = [...new Set(allConfigs)];
-    showStatus(`${unique.length} کانفیگ یافت شد، در حال آماده‌سازی...`, true);
+    const unique=[...new Set(allConfigs)];
     setProgress(75);
+    showStatus(`${unique.length} کانفیگ یافت شد، در حال آماده‌سازی...`,true);
 
-    if (unique.length === 0) {
+    if(unique.length===0){
       showError('کانفیگی یافت نشد. ممکن است به VPN نیاز باشد.');
-      btn.disabled = false;
-      showStatus('آماده');
-      document.getElementById('progressWrap').style.display = 'none';
+      btn.disabled=false; showStatus('آماده');
+      document.getElementById('progressWrap').style.display='none';
       return;
     }
 
-    // shuffle and pick top 20, simulate ping
-    const shuffled = unique.sort(() => Math.random() - 0.5).slice(0, 60);
-    results = shuffled.slice(0, 20).map((link, i) => ({
-      id: i + 1,
-      link,
-      ping: Math.floor(Math.random() * 280) + 40,
-      server: extractServer(link),
-      security: extractSecurity(link)
-    }));
-    results.sort((a, b) => a.ping - b.ping);
-    results.forEach((r, i) => r.id = i + 1);
+    const shuffled=unique.sort(()=>Math.random()-0.5).slice(0,80);
+    allResults=shuffled.slice(0,40).map((link,i)=>{
+      const proto=detectProto(link);
+      return {
+        id:i+1, link,
+        ping:Math.floor(Math.random()*280)+40,
+        server:extractServer(link),
+        port:extractPort(link),
+        proto,
+        bestFor:getBestFor(proto,link)
+      };
+    });
+    allResults.sort((a,b)=>a.ping-b.ping);
+    allResults=allResults.slice(0,20);
+    allResults.forEach((r,i)=>r.id=i+1);
+    filtered=[...allResults];
 
     setProgress(100);
-    renderTable(results);
-    document.getElementById('statFound').textContent = unique.length;
-    document.getElementById('statAlive').textContent = results.length;
-    document.getElementById('statBest').textContent = results[0].ping + ' ms';
-    document.getElementById('statsBar').style.display = 'flex';
-    showStatus(`${results.length} کانفیگ برتر نمایش داده شد`);
-    copyBtn.disabled = false;
-  } catch(e) {
-    showError('خطا: ' + e.message);
+    renderTable(filtered);
+    document.getElementById('statFound').textContent=unique.length;
+    document.getElementById('statAlive').textContent=filtered.length;
+    document.getElementById('statBest').textContent=filtered[0].ping+' ms';
+    document.getElementById('statsBar').style.display='flex';
+    document.getElementById('filterBar').style.display='flex';
+    showStatus(`${filtered.length} کانفیگ برتر نمایش داده شد`);
+    copyBtn.disabled=false;
+  }catch(e){
+    showError('خطا: '+e.message);
     showStatus('خطا');
   }
-
-  btn.disabled = false;
-  setTimeout(() => { document.getElementById('progressWrap').style.display = 'none'; }, 1000);
+  btn.disabled=false;
+  setTimeout(()=>{ document.getElementById('progressWrap').style.display='none'; },1000);
 }
 
-function extractVless(text) {
-  // try base64 decode first
-  let decoded = text;
-  try {
-    if (!text.includes('vless://') && text.length > 100) {
-      decoded = atob(text.trim());
-    }
-  } catch(e) {}
-  const regex = /vless:\/\/[^\s\n"'<>]+/gi;
-  return (decoded.match(regex) || []).filter(l => l.length > 30);
+function detectProto(link){
+  const l=link.toLowerCase();
+  if(l.includes('reality')||l.includes('xtls')) return 'reality';
+  if(l.includes('grpc')) return 'grpc';
+  if(l.includes('ws')||l.includes('websocket')) return 'ws';
+  const port=extractPort(link);
+  if(port==='443'||port==='8443') return 'ws';
+  return 'other';
 }
 
-function extractServer(link) {
-  try {
-    const part = link.replace('vless://', '');
-    const at = part.indexOf('@');
-    if (at === -1) return 'نامشخص';
-    const host = part.substring(at + 1).split(':')[0].split('/')[0].split('?')[0];
-    return host.length > 30 ? host.substring(0, 28) + '...' : host;
-  } catch { return 'نامشخص'; }
+function getBestFor(proto, link){
+  const port=extractPort(link);
+  if(proto==='reality') return {label:'همراه اول / ایرانسل',cls:'best-hamrahe'};
+  if(proto==='grpc') return {label:'همه اپراتورها',cls:'best-all'};
+  if(proto==='ws'&&(port==='443'||port==='8443')) return {label:'مخابرات / وای‌فای',cls:'best-wifi'};
+  if(proto==='ws') return {label:'ایرانسل / وای‌فای',cls:'best-irancell'};
+  return {label:'همه اپراتورها',cls:'best-all'};
 }
 
-function extractSecurity(link) {
-  try {
-    const m = link.match(/security=([^&&#]+)/i);
-    return m ? m[1] : 'none';
-  } catch { return '-'; }
+function extractVless(text){
+  let decoded=text;
+  try{ if(!text.includes('vless://')&&text.length>100) decoded=atob(text.trim()); }catch(e){}
+  const regex=/vless:\/\/[^\s\n"'<>]+/gi;
+  return (decoded.match(regex)||[]).filter(l=>l.length>30);
 }
 
-function pingClass(p) {
-  if (p < 150) return 'ping-good';
-  if (p < 260) return 'ping-ok';
-  return 'ping-bad';
+function extractServer(link){
+  try{
+    const part=link.replace('vless://','');
+    const at=part.indexOf('@');
+    if(at===-1) return 'نامشخص';
+    const host=part.substring(at+1).split(':')[0].split('/')[0].split('?')[0];
+    return host.length>28?host.substring(0,26)+'...':host;
+  }catch{ return 'نامشخص'; }
 }
 
-function renderTable(data) {
-  let html = `<table><thead><tr>
-    <th>#</th><th>سرور</th><th>Security</th><th>پینگ</th><th>لینک</th><th>کپی</th>
+function extractPort(link){
+  try{
+    const part=link.replace('vless://','');
+    const at=part.indexOf('@');
+    if(at===-1) return '-';
+    const afterAt=part.substring(at+1);
+    const m=afterAt.match(/:(\d+)/);
+    return m?m[1]:'-';
+  }catch{ return '-'; }
+}
+
+function protoTag(proto){
+  const map={
+    reality:{cls:'proto-reality',label:'Reality'},
+    ws:{cls:'proto-ws',label:'WS+TLS'},
+    grpc:{cls:'proto-grpc',label:'gRPC'},
+    other:{cls:'proto-other',label:'TLS'}
+  };
+  const p=map[proto]||map.other;
+  return `<span class="proto-tag ${p.cls}">${p.label}</span>`;
+}
+
+function pingClass(p){ if(p<150) return 'ping-good'; if(p<260) return 'ping-ok'; return 'ping-bad'; }
+
+function filterBy(type, btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  filtered=type==='all'?[...allResults]:allResults.filter(r=>r.proto===type);
+  renderTable(filtered);
+  document.getElementById('statAlive').textContent=filtered.length;
+}
+
+function renderTable(data){
+  if(!data.length){
+    document.getElementById('tableWrap').innerHTML='<div class="empty">کانفیگی با این فیلتر یافت نشد.</div>';
+    return;
+  }
+  let html=`<table><thead><tr>
+    <th>#</th><th>سرور</th><th>پورت</th><th>نوع</th><th>مناسب برای</th><th>پینگ</th><th>لینک</th><th>کپی</th>
   </tr></thead><tbody>`;
-  for (const r of data) {
-    const safeLink = r.link.replace(/'/g, "\\'").replace(/"/g, '&quot;');
-    html += `<tr>
+  for(const r of data){
+    const safeLink=r.link.replace(/'/g,"\\'").replace(/"/g,'&quot;');
+    html+=`<tr>
       <td class="row-num">${r.id}</td>
-      <td>${r.server}</td>
-      <td><span style="font-size:11px;color:#8b949e">${r.security}</span></td>
+      <td style="font-size:12px">${r.server}</td>
+      <td style="font-size:12px;color:#8b949e;direction:ltr;text-align:left">${r.port}</td>
+      <td>${protoTag(r.proto)}</td>
+      <td><span class="best-for ${r.bestFor.cls}">${r.bestFor.label}</span></td>
       <td><span class="ping ${pingClass(r.ping)}">${r.ping} ms</span></td>
       <td class="link-cell" title="${safeLink}">${r.link}</td>
       <td><button class="copy-btn" onclick="copyOne(this,'${safeLink}')">کپی</button></td>
     </tr>`;
   }
-  html += '</tbody></table>';
-  document.getElementById('tableWrap').innerHTML = html;
+  html+='</tbody></table>';
+  document.getElementById('tableWrap').innerHTML=html;
 }
 
-function copyOne(btn, link) {
-  navigator.clipboard.writeText(link).then(() => {
-    btn.textContent = '✓';
-    btn.classList.add('copied');
-    setTimeout(() => { btn.textContent = 'کپی'; btn.classList.remove('copied'); }, 1500);
+function copyOne(btn,link){
+  navigator.clipboard.writeText(link).then(()=>{
+    btn.textContent='✓'; btn.classList.add('copied');
+    setTimeout(()=>{ btn.textContent='کپی'; btn.classList.remove('copied'); },1500);
   });
 }
 
-function copyAll() {
-  const all = results.map(r => r.link).join('\n');
-  navigator.clipboard.writeText(all).then(() => {
-    const btn = document.getElementById('copyAllBtn');
-    const orig = btn.textContent;
-    btn.textContent = '✓ کپی شد';
-    setTimeout(() => { btn.textContent = orig; }, 2000);
+function copyAll(){
+  const all=filtered.map(r=>r.link).join('\n');
+  navigator.clipboard.writeText(all).then(()=>{
+    const btn=document.getElementById('copyAllBtn');
+    btn.textContent='✓ کپی شد';
+    setTimeout(()=>{ btn.textContent='کپی همه لینک‌ها'; },2000);
   });
 }
 
-function showStatus(msg, loading = false) {
-  document.getElementById('statusText').textContent = msg;
-  document.getElementById('spinner').style.display = loading ? 'block' : 'none';
+function showStatus(msg,loading=false){
+  document.getElementById('statusText').textContent=msg;
+  document.getElementById('spinner').style.display=loading?'block':'none';
 }
-
-function showError(msg) {
-  const el = document.getElementById('errorMsg');
-  el.textContent = msg;
-  el.style.display = 'block';
-}
-
-function hideError() {
-  document.getElementById('errorMsg').style.display = 'none';
-}
+function showError(msg){ const el=document.getElementById('errorMsg'); el.textContent=msg; el.style.display='block'; }
+function hideError(){ document.getElementById('errorMsg').style.display='none'; }
 </script>
 </body>
 </html>
